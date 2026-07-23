@@ -1,0 +1,31 @@
+[package]
+name = "librarian"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+description = "A process-opinionated, content-agnostic librarian for research data libraries"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/lere01/librarian"
+
+[[bin]]
+name = "libr"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4.5", features = ["derive"] }
+flate2 = "1"
+rand = "0.9"
+rusqlite = { version = "0.32", features = ["bundled"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tar = "0.4"
+toml = "1.1.3"
+
+[profile.release]
+lto = true
+strip = true
+
+[dev-dependencies]
+tempfile = "3.27.0"
